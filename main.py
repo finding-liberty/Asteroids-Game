@@ -15,14 +15,16 @@ def main():
     main_char = player.Player((constants.SCREEN_WIDTH / 2), (constants.SCREEN_HEIGHT / 2), constants.PLAYER_RADIUS)
     while True:
         log_state()
+        clock.tick(120)
+        dt = (clock.tick(120) / 100)
         for event in pygame.event.get():
+            main_char.update(dt)
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
         main_char.draw(screen)
         pygame.display.flip()
-        clock.tick(60)
-        dt = (clock.tick() / 1000)
+        
 
 
 
