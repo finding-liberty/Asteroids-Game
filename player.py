@@ -19,6 +19,12 @@ class Player(circleshape.CircleShape):
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), constants.LINE_WIDTH)
 
+    def move(self, dt):
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_w_speed = rotated_vector * constants.PLAYER_SPEED * dt
+        self.position += rotated_w_speed
+
     def rotate(self, dt):
         self.rotation += constants.PLAYER_TURN_SPEED * dt
 
@@ -30,3 +36,9 @@ class Player(circleshape.CircleShape):
 
         if keys[pygame.K_d]:
             self.rotate(dt)
+        
+        if keys[pygame.K_w]:
+            self.move(dt)
+
+        if keys[pygame.K_s]:
+            self.move(-(dt))
