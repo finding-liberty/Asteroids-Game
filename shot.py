@@ -14,4 +14,3 @@ class Shot(circleshape.CircleShape):
 
     def update(self, dt):
         self.position += self.velocity * dt
-        
