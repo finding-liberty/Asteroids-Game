@@ -33,6 +33,12 @@ def main():
         for event in pygame.event.get():
             updatable.update(dt)
             for roid in asteroids:
+                for bullet in shots:
+                        if bullet.collides_with(roid):
+                            log_event("asteroid_shot")
+                            roid.split()
+                            bullet.kill()
+            for roid in asteroids:
                 if roid.collides_with(main_char):
                     log_event("player_hit")
                     print("Game over!")
